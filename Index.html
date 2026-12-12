@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הוזמנתם להצטרף למרחב עדכוני החדשות</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="הצטרפו למרחב עדכוני החדשות ב-Google Chat וקבלו עדכון חדש מערוץ מרכזי אחת לחמש דקות, ישירות לטלפון ולמחשב.">
+<meta property="og:title" content="הוזמנתם להצטרף למרחב עדכוני החדשות">
+<meta property="og:description" content="עדכון חדש אחת לחמש דקות ישירות ב-Google Chat. ההצטרפות בלחיצה אחת.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f2238;
+    --ink-soft: #3d5169;
+    --paper: #f3f6fa;
+    --card: #ffffff;
+    --signal: #ffd23f;
+    --link: #1a56db;
+    --line: #d5dde8;
+    --bubble: #eaf0f8;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef3f9;
+      --ink-soft: #a9b8ca;
+      --paper: #0c1826;
+      --card: #14263a;
+      --link: #7fb0ff;
+      --line: #243a52;
+      --bubble: #1d3450;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Heebo", "Segoe UI", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0 0; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(255,210,63,.3); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 56px 0 72px;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+    line-height: 1.12;
+    font-weight: 900;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  .lead { font-size: 1.2rem; color: var(--ink-soft); margin: 0 0 32px; max-width: 34ch; }
+
+  .btn {
+    display: inline-block;
+    background: var(--signal);
+    color: #0f2238;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 16px 34px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 6px 0 rgba(15,34,56,.18);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(15,34,56,.18); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .note { font-size: .92rem; color: var(--ink-soft); margin-top: 16px; }
+
+  /* ---- גרפיקת הודעות נכנסות ---- */
+  .phone {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    padding: 14px;
+    box-shadow: 0 24px 50px -24px rgba(15,34,56,.35);
+  }
+  .phone-top {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 8px 14px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+  }
+  .avatar { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 900; }
+  .live { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 500; color: var(--ink-soft); }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fb36b; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+
+  .stream {
+    height: 330px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 4px 4px;
+  }
+  .msg {
+    background: var(--bubble);
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    max-width: 90%;
+    font-size: .98rem;
+    line-height: 1.5;
+    animation: pop .35s ease both;
+  }
+  .msg time { display: block; font-size: .75rem; color: var(--ink-soft); margin-top: 4px; }
+  .msg.hot { border-inline-start: 4px solid var(--signal); }
+  .msg.out { animation: fade .4s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes fade { to { opacity: 0; transform: translateY(-10px); } }
+
+  .typing { display: flex; gap: 5px; background: var(--bubble); width: 62px; padding: 14px; border-radius: 16px 16px 16px 4px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-soft); animation: bounce 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%,60%,100% { transform: none; opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+  section.how { padding: 0 0 72px; }
+  h2 { font-size: 1.6rem; margin: 0 0 24px; }
+  ol { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  li::before { content: counter(s); flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; }
+  li strong { display: block; }
+  li span { color: var(--ink-soft); }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--ink-soft); font-size: .9rem; }
+
+  /* טאבלט ונייד */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 36px 0 48px; text-align: center; }
+    .lead { margin-inline: auto; }
+    ol { grid-template-columns: 1fr; }
+    li { text-align: start; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 18px; }
+    .btn { display: block; text-align: center; }
+    .stream { height: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header><span class="dot" aria-hidden="true"></span> עדכוני חדשות</header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>הוזמנתם להצטרף למרחב עדכוני החדשות</h1>
+        <p class="lead">עדכון חדש מגיע אליכם אחת לחמש דקות, מערוץ חדשות מרכזי, ישירות ל-Google Chat בטלפון ובמחשב.</p>
+        <a class="btn" id="join" href="https://chat.google.com/room/AAQAKsQjDTo?cls=0" target="_blank" rel="noopener">הצטרפו למרחב</a>
+        <p class="note">נדרש חשבון Google. ההצטרפות לוקחת כמה שניות.</p>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="phone-top">
+          <div class="avatar">ח</div> מרחב עדכוני חדשות
+          <span class="live">כל 5 דקות</span>
+        </div>
+        <div class="stream" id="stream"></div>
+      </div>
+    </div>
+
+    <section class="how">
+      <h2>איך מצטרפים</h2>
+      <ol>
+        <li><div><strong>לחצו על "הצטרפו למרחב"</strong><span>הקישור ייפתח ב-Google Chat.</span></div></li>
+        <li><div><strong>התחברו עם חשבון Google</strong><span>אם אתם כבר מחוברים, אין צורך לעשות דבר.</span></div></li>
+        <li><div><strong>אשרו את ההצטרפות</strong><span>מהרגע הזה יגיע אליכם עדכון אחת לחמש דקות.</span></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>אתר זה אינו קשור ל-Google. Google Chat הוא סימן מסחרי של Google LLC.</footer>
+</div>
+
+<script>
+(function () {
+  var stream = document.getElementById('stream');
+  var items = [
+    { t: 'מבזק: העדכון הראשון מהערוץ המרכזי מגיע ישר לצ\'אט שלכם', hot: true },
+    { t: 'חמש דקות אחרי, עדכון נוסף מגיע לאותו מקום' },
+    { t: 'כל העדכונים מגיעים מערוץ מרכזי אחד', hot: true },
+    { t: 'עדכון חדש אחת לחמש דקות, בטלפון ובמחשב' },
+    { t: 'אפשר להשתיק את ההתראות בכל רגע' }
+  ];
+  var MAX = 4, i = 0;
+
+  var t0 = Date.now() - 20 * 60000;
+  function stamp() {
+    var d = new Date(t0);
+    t0 += 5 * 60000;
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function addMessage(item) {
+    var m = document.createElement('div');
+    m.className = 'msg' + (item.hot ? ' hot' : '');
+    m.textContent = item.t;
+    var tm = document.createElement('time');
+    tm.textContent = stamp();
+    m.appendChild(tm);
+    stream.appendChild(m);
+    var msgs = stream.querySelectorAll('.msg:not(.out)');
+    if (msgs.length > MAX) {
+      var old = msgs[0];
+      old.classList.add('out');
+      setTimeout(function () { old.remove(); }, 400);
+    }
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    items.slice(0, MAX).forEach(addMessage);
+    return;
+  }
+
+  function next() {
+    var typing = document.createElement('div');
+    typing.className = 'typing';
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    stream.appendChild(typing);
+    setTimeout(function () {
+      typing.remove();
+      addMessage(items[i % items.length]);
+      i++;
+      setTimeout(next, 1800);
+    }, 1100);
+  }
+  next();
+})();
+</script>
+</body>
+</html>
