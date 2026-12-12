@@ -5,9 +5,9 @@
 <title>הצטרפות לעדכונים</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="הצטרפו למרחב עדכוני החדשות ב-Google Chat וקבלו עדכון חדש מערוץ מרכזי אחת לחמש דקות, ישירות לטלפון ולמחשב.">
+<meta name="description" content="הצטרפו למרחב עדכוני החדשות ב-Google Chat וקבלו עדכון חדש מהערוץ הציבורי פעם בדקה, ישירות לטלפון ולמחשב.">
 <meta property="og:title" content="הוזמנתם להצטרף למרחב עדכוני החדשות">
-<meta property="og:description" content="עדכון חדש אחת לחמש דקות ישירות ב-Google Chat. ההצטרפות בלחיצה אחת.">
+<meta property="og:description" content="עדכון חדש פעם בדקה ישירות ב-Google Chat. ההצטרפות בלחיצה אחת.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +171,7 @@
     <div class="hero">
       <div>
         <h1>הוזמנתם להצטרף למרחב עדכוני החדשות</h1>
-        <p class="lead">עדכון חדש מגיע אליכם אחת לחמש דקות, מערוץ חדשות מרכזי, ישירות ל-Google Chat בטלפון ובמחשב.</p>
+        <p class="lead">העדכונים נמשכים מהערוץ הציבורי ומגיעים אליכם פעם בדקה, ישירות ל-Google Chat בטלפון ובמחשב.</p>
         <a class="btn" id="join" href="https://chat.google.com/room/AAQAKsQjDTo?cls=0" target="_blank" rel="noopener">הצטרפו למרחב</a>
         <p class="note">נדרש חשבון Google. ההצטרפות לוקחת כמה שניות.</p>
       </div>
@@ -179,7 +179,7 @@
       <div class="phone" aria-hidden="true">
         <div class="phone-top">
           <div class="avatar">ח</div> מרחב עדכוני חדשות
-          <span class="live">כל 5 דקות</span>
+          <span class="live">כל דקה</span>
         </div>
         <div class="stream" id="stream"></div>
       </div>
@@ -190,7 +190,7 @@
       <ol>
         <li><div><strong>לחצו על "הצטרפו למרחב"</strong><span>הקישור ייפתח ב-Google Chat.</span></div></li>
         <li><div><strong>התחברו עם חשבון Google</strong><span>אם אתם כבר מחוברים, אין צורך לעשות דבר.</span></div></li>
-        <li><div><strong>אשרו את ההצטרפות</strong><span>מהרגע הזה יגיע אליכם עדכון אחת לחמש דקות.</span></div></li>
+        <li><div><strong>אשרו את ההצטרפות</strong><span>מהרגע הזה יגיעו אליכם עדכונים מהערוץ הציבורי פעם בדקה.</span></div></li>
       </ol>
     </section>
   </main>
@@ -202,18 +202,18 @@
 (function () {
   var stream = document.getElementById('stream');
   var items = [
-    { t: 'מבזק: העדכון הראשון מהערוץ המרכזי מגיע ישר לצ\'אט שלכם', hot: true },
-    { t: 'חמש דקות אחרי, עדכון נוסף מגיע לאותו מקום' },
-    { t: 'כל העדכונים מגיעים מערוץ מרכזי אחד', hot: true },
-    { t: 'עדכון חדש אחת לחמש דקות, בטלפון ובמחשב' },
+    { t: 'מבזק: העדכון הראשון מהערוץ הציבורי מגיע ישר לצ\'אט שלכם', hot: true },
+    { t: 'דקה אחרי, עדכון נוסף מגיע לאותו מקום' },
+    { t: 'כל העדכונים נמשכים מהערוץ הציבורי', hot: true },
+    { t: 'עדכון חדש פעם בדקה, בטלפון ובמחשב' },
     { t: 'אפשר להשתיק את ההתראות בכל רגע' }
   ];
   var MAX = 4, i = 0;
 
-  var t0 = Date.now() - 20 * 60000;
+  var t0 = Date.now() - 4 * 60000;
   function stamp() {
     var d = new Date(t0);
-    t0 += 5 * 60000;
+    t0 += 60000;
     return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   }
 
